@@ -1,0 +1,17 @@
+# .htaccess
+<FilesMatch "\.(txt|log)$">
+    Order allow,deny
+    Allow from all
+</FilesMatch>
+
+# Enable Python script execution
+<FilesMatch "\.py$">
+    SetHandler cgi-script
+    Options +ExecCGI
+</FilesMatch>
+
+# Set proper MIME types
+AddType text/html .html
+AddType text/css .css
+AddType application/javascript .js
+AddType application/json .json

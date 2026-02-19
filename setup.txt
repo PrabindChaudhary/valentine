@@ -1,0 +1,72 @@
+VALENTINE'S DAY WEBSITE - SETUP INSTRUCTIONS
+=============================================
+
+FILES INCLUDED:
+1. index.html - Main HTML structure
+2. style.css - All styling
+3. script.js - JavaScript functionality
+4. visitor_counter.php - PHP visitor counter
+5. track_evasion.php - PHP logging
+6. get_valentine_message.py - Python message generator
+7. valentine_api.py - Flask API alternative
+8. visitor_count.txt - Counter file (auto-generated)
+9. evasion_log.txt - Log file (auto-generated)
+10. valentine_choices.txt - Choices log (auto-generated)
+
+SETUP OPTIONS:
+
+OPTION A: Using PHP Built-in Server (Quick Start)
+--------------------------------------------------
+1. Place all files in a folder (e.g., /var/www/html/valentine/)
+2. Navigate to folder: cd /path/to/valentine
+3. Start PHP server: php -S localhost:8000
+4. Access website: http://localhost:8000
+
+OPTION B: Using Apache + PHP
+----------------------------
+1. Copy files to Apache web directory (e.g., /var/www/html/valentine/)
+2. Ensure Apache has write permissions:
+   sudo chmod 777 /var/www/html/valentine/
+3. Access website: http://localhost/valentine
+
+OPTION C: Full Stack with Python Flask API
+------------------------------------------
+1. Install Python dependencies:
+   pip install flask flask-cors
+
+2. Start Python Flask server:
+   python valentine_api.py
+
+3. In script.js, replace fetch URLs:
+   - Change 'get_valentine_message.py' to 'http://localhost:5000/api/message'
+   - Add CORS headers if needed
+
+4. Start PHP server for frontend:
+   php -S localhost:8000
+
+5. Access website: http://localhost:8000
+
+FILE PERMISSIONS:
+-----------------
+Ensure these files are writable:
+- visitor_count.txt (chmod 666)
+- evasion_log.txt (chmod 666) 
+- valentine_choices.txt (chmod 666)
+
+FEATURES:
+---------
+✅ Falling flowers animation (HTML5 Canvas)
+✅ Moving "No" button that runs away
+✅ Beautiful Valentine's theme
+✅ Project By Hemank (bold display)
+✅ PHP visitor counter
+✅ Python-generated romantic messages
+✅ User choice logging
+✅ Mobile responsive
+
+TROUBLESHOOTING:
+----------------
+- If Python messages don't appear, check Python path
+- For permission errors, chmod the log files
+- If button doesn't move, check JavaScript console
+- For CORS issues, use the Flask-CORS extension

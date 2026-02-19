@@ -1,0 +1,188 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+    background: linear-gradient(145deg, #ffb6c1 0%, #ffb3ba 100%);
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* falling flowers canvas */
+#flowerCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.card {
+    background: rgba(255, 240, 245, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 3rem 2rem 3rem 2rem;
+    box-shadow: 0 30px 50px rgba(180, 60, 100, 0.3), 0 0 0 3px white inset, 0 0 0 6px #ff99aa inset;
+    padding: 3rem 4rem;
+    text-align: center;
+    z-index: 20;
+    max-width: 700px;
+    margin: 1.5rem;
+    transition: 0.2s;
+    border: 2px solid #ff4d6d;
+}
+
+h1 {
+    font-size: 3.8rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, #d62828, #f15bb5, #ff006e);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 4px 4px 0 #ffe6f0, 6px 6px 0 rgba(255, 20, 100, 0.3);
+    margin-bottom: 0.35rem;
+    font-family: 'Poppins', 'Impact', sans-serif;
+    transform: rotate(-1deg);
+}
+
+.project-by {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #590d22;
+    background: rgba(255, 255, 255, 0.7);
+    display: inline-block;
+    padding: 0.2rem 2rem;
+    border-radius: 100px;
+    margin: 20px 0 10px 0;
+    box-shadow: 0 5px 0 #ff8fa3;
+    border: 2px solid white;
+    font-family: 'Trebuchet MS', 'Poppins', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    backdrop-filter: blur(4px);
+}
+
+.visitor-counter {
+    font-size: 1.2rem;
+    color: #880e4f;
+    background: rgba(255, 255, 255, 0.5);
+    padding: 8px 20px;
+    border-radius: 50px;
+    margin: 15px 0;
+    border: 1px solid #ff80ab;
+}
+
+.valentine-message {
+    font-size: 1.3rem;
+    color: #ad1457;
+    font-style: italic;
+    margin: 10px 0 15px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 30px;
+}
+
+.question {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #b8093c;
+    margin: 20px 0 30px;
+    text-shadow: 2px 2px 0 #ffffff;
+}
+
+.buttons {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: 40px 0 10px;
+    position: relative;
+}
+
+.btn {
+    font-size: 2.5rem;
+    padding: 0.8rem 2.8rem;
+    border: none;
+    border-radius: 60px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 8px 0 #aa2e4e, 0 12px 25px rgba(200, 0, 80, 0.4);
+    transition: all 0.1s ease;
+    border: 3px solid white;
+    min-width: 180px;
+}
+
+.btn-yes {
+    background: #ff4d6d;
+    color: white;
+}
+
+.btn-yes:hover {
+    transform: scale(1.07);
+    background: #ff1e4d;
+    box-shadow: 0 5px 0 #7a1f35, 0 15px 30px #ff4d6d;
+}
+
+.btn-no {
+    background: #2d1b2d;
+    color: #f8c7d4;
+    box-shadow: 0 8px 0 #1a0f1a, 0 12px 25px #330000;
+    position: relative;
+    transition: 0.08s linear;
+}
+
+.btn-no.moved {
+    position: fixed;
+    z-index: 999;
+}
+
+.hidden-message {
+    margin-top: 40px;
+    font-size: 2.5rem;
+    font-weight: bold;
+    background: #ffecf0;
+    padding: 25px;
+    border-radius: 70px 20px 70px 20px;
+    color: #c9184a;
+    border: 4px dotted #ffb3c6;
+    display: none;
+    animation: pop 0.5s;
+}
+
+.hidden-message.show {
+    display: block;
+}
+
+.python-message {
+    font-size: 1.3rem;
+    color: #7b1fa2;
+    margin-top: 15px;
+    padding: 10px;
+    background: #f3e5f5;
+    border-radius: 20px;
+}
+
+@keyframes pop {
+    0% { transform: scale(0.2); opacity: 0; }
+    80% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@media (max-width: 550px) {
+    .card { padding: 2rem 1.5rem; }
+    h1 { font-size: 2.8rem; }
+    .question { font-size: 2.4rem; }
+    .btn { font-size: 2rem; min-width: 140px; }
+}
